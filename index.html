@@ -2,53 +2,102 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Giấc mơ của pé I</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="screen"></canvas>
     <button id="sound-button" class="icon-btn" type="button">🔊</button>
 
-    <div class="game-container">
-        <h1 id="context-title">Giấc mơ của pé I</h1>
+    <div id="chapter-card" hidden></div>
 
-        <div id="start-screen" hidden>
-            <p class="intro">Chào cả nhà iu cụa eim ạ. Đây là bản đầu tiên em thử làm game cốt truyện dựa trên những giấc mơ của mình. Mọi người có thể hỗ trợ tinh thần em bằng cách follow page <a href="https://www.facebook.com/profile.php?id=100088420134717" target="_blank" rel="noopener">https://www.facebook.com/profile.php?id=100088420134717</a> ạ :3</p>
-            <p>Game có 5 cốt truyện. Chúc cả nhà vui vẻ ❤️‍🔥</p>
-            <p id="all-done" class="all-done" hidden>Bạn đã mơ trọn vẹn giấc mơ này.</p>
-            <div class="menu">
-                <button id="continue-button" class="btn" hidden>Tiếp tục giấc mơ</button>
-                <button id="start-button" class="btn">Bắt Đầu Phiêu Lưu</button>
-                <button id="gallery-button" class="btn btn-ghost">Sổ kết cục (0/5)</button>
-            </div>
-            <p class="hint">Phím 1, 2 để chọn · Space để hiện hết đoạn văn · M bật/tắt âm thanh<br>Nên đeo tai nghe. Game có cảnh máu me và âm thanh hù dọa.</p>
+    <div id="start-screen" class="panel" hidden>
+        <h1>Giấc mơ của pé I</h1>
+        <p class="intro">Chào cả nhà iu cụa eim ạ. Đây là bản đầu tiên em thử làm game cốt truyện dựa trên những giấc mơ của mình. Mọi người có thể hỗ trợ tinh thần em bằng cách follow page <a href="https://www.facebook.com/profile.php?id=100088420134717" target="_blank" rel="noopener">https://www.facebook.com/profile.php?id=100088420134717</a> ạ :3</p>
+        <p>Game có 5 cốt truyện. Chúc cả nhà vui vẻ ❤️‍🔥</p>
+        <p id="all-done" class="all-done" hidden>Bạn đã mơ trọn vẹn giấc mơ này.</p>
+        <div class="menu">
+            <button id="continue-button" class="btn" hidden>Tiếp tục giấc mơ</button>
+            <button id="start-button" class="btn">Bắt Đầu Phiêu Lưu</button>
+            <button id="gallery-button" class="btn btn-ghost">Sổ kết cục</button>
         </div>
+        <table class="keys">
+            <tr><td>← → / A D</td><td>Đi</td><td>Space / W</td><td>Nhảy</td></tr>
+            <tr><td>E</td><td>Nói chuyện, xem xét</td><td>J / X</td><td>Đâm (khi có dao)</td></tr>
+            <tr><td>Shift / K</td><td>Chạy nhanh</td><td>Esc · M</td><td>Tạm dừng · Âm thanh</td></tr>
+        </table>
+        <p class="hint">Nên đeo tai nghe. Game có cảnh máu me, hù dọa và màn hình chớp đỏ.</p>
+    </div>
 
-        <div id="game-screen" hidden>
-            <div id="scene" class="context-description"></div>
-            <p id="skip-hint" class="skip-hint" hidden>Bấm vào đoạn văn hoặc nhấn Space để đọc nhanh</p>
-            <div id="choices" class="choices" hidden></div>
-            <div id="ending" class="ending" hidden>
-                <p id="ending-new" class="ending-new" hidden>Kết cục mới</p>
-                <h2 id="ending-title"></h2>
-                <p id="ending-count" class="ending-count"></p>
-                <button id="restart-button" class="restart-btn">Sống lại lần nữa</button>
-                <button id="ending-gallery" class="btn btn-ghost">Sổ kết cục</button>
-            </div>
-            <button id="menu-button" class="link-btn" type="button">← Màn hình chính</button>
+    <div id="scene-screen" class="panel" hidden>
+        <div id="scene" class="context-description"></div>
+        <p id="skip-hint" class="skip-hint" hidden>Bấm vào đoạn văn hoặc nhấn Space để đọc nhanh</p>
+        <div id="choices" class="choices" hidden></div>
+        <div id="ending" class="ending" hidden>
+            <p id="ending-new" class="ending-new" hidden>Kết cục mới</p>
+            <h2 id="ending-title"></h2>
+            <p id="ending-count" class="ending-count"></p>
+            <button id="restart-button" class="restart-btn">Sống lại lần nữa</button>
+            <button id="ending-gallery" class="btn btn-ghost">Sổ kết cục</button>
         </div>
+        <button id="menu-button" class="link-btn" type="button">← Màn hình chính</button>
+    </div>
 
-        <div id="gallery-screen" hidden>
-            <h2 class="gallery-head">Sổ kết cục</h2>
-            <ol id="gallery-list" class="gallery-list"></ol>
-            <p id="gallery-note" class="hint"></p>
-            <button id="gallery-back" class="btn btn-ghost">Quay lại</button>
+    <div id="gallery-screen" class="panel" hidden>
+        <h2 class="gallery-head">Sổ kết cục</h2>
+        <div class="tabs">
+            <button class="tab active" data-tab="endings">Kết cục</button>
+            <button class="tab" data-tab="notes">Mảnh ký ức</button>
+        </div>
+        <ol id="gallery-list" class="gallery-list"></ol>
+        <p id="gallery-note" class="hint"></p>
+        <button id="gallery-back" class="btn btn-ghost">Quay lại</button>
+    </div>
+
+    <div id="pause-menu" class="panel small" hidden>
+        <h2 class="gallery-head">Tạm dừng</h2>
+        <div class="menu">
+            <button id="resume-button" class="btn">Chơi tiếp</button>
+            <button id="restart-level" class="btn btn-ghost">Chơi lại màn này</button>
+            <button id="pause-menu-button" class="btn btn-ghost">Màn hình chính</button>
         </div>
     </div>
 
+    <div id="dead-menu" class="panel small" hidden>
+        <h2 class="dead-head">Bạn đã gục ngã</h2>
+        <p id="dead-text"></p>
+        <div class="menu">
+            <button id="retry-button" class="btn">Thử lại</button>
+            <button id="dead-menu-button" class="btn btn-ghost">Màn hình chính</button>
+        </div>
+    </div>
+
+    <div id="dialog" hidden>
+        <div id="dialog-name"></div>
+        <div id="dialog-text"></div>
+        <div class="dialog-more">▼</div>
+    </div>
+
+    <div id="touch">
+        <div class="pad">
+            <button data-k="left">◀</button>
+            <button data-k="right">▶</button>
+        </div>
+        <div class="pad">
+            <button data-k="sprint" class="sm">Chạy</button>
+            <button data-k="act" class="sm">E</button>
+            <button data-k="attack">Đâm</button>
+            <button data-k="jump">Nhảy</button>
+        </div>
+        <button data-k="pause" class="pause-btn">II</button>
+    </div>
+
     <script src="js/story.js"></script>
-    <script src="js/fx.js"></script>
-    <script src="js/game.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,12 +1,13 @@
 // Cốt truyện: mỗi cảnh có mô tả và các lựa chọn. Cảnh kết thúc có is_ending.
 // Tiêu đề kết cục nằm ở chính cảnh kết thúc (title).
+// Lựa chọn có id bắt đầu bằng lv_ dẫn vào màn chơi (js/levels.js); chơi xong màn sẽ sang cảnh ghi ở next.
 const STORY = {
     // Ngữ cảnh bắt đầu
     "context_1": {
         "description": "Bạn thức dậy sau một giấc ngủ dài. Hội bạn bắt đầu hối thúc bạn chuẩn bị để đi đảo trước khi kết thúc chuyến du lịch.",
         "choices": [
-            {"id": "context_1A", "text": "Ngủ thêm 30p"},
-            {"id": "context_2", "text": "Thức dậy và chuẩn bị đồ"}
+            {"id": "lv_dream", "text": "Ngủ thêm 30p"},
+            {"id": "lv_island", "text": "Thức dậy và chuẩn bị đồ"}
         ]
     },
     
@@ -14,7 +15,7 @@ const STORY = {
     "context_1A": {
         "description": "Bạn mơ thấy một giấc mơ kì lạ, bạn bước đến, một nhân ngư xuất hiện. <br> Nhân ngư đó tóc dài nhưng rối và bết, răng nanh nhọn hoắt còn vương máu. <br> Nhân ngư ấy đã thấy bạn. Nó vồ tới, bạn cảm thấy bụng mình đau nhói. <br> Bạn thức dậy, trong tình trạng Bảo Dương - đứa bạn cấp 3 đá vào bụng bạn:<br> \"Còn sống không? Thức mau còn đi\" <br> Bạn lờ mờ tỉnh dậy.",
         "choices": [
-            {"id": "context_2", "text": "Mặc vội quần áo và lấy balo đã chuẩn bị từ trước rồi đi theo"}
+            {"id": "lv_island", "text": "Mặc vội quần áo và lấy balo đã chuẩn bị từ trước rồi đi theo"}
         ]
     },
 
@@ -23,7 +24,7 @@ const STORY = {
     "context_2": {
         "description": "Đến đảo, Thúy Hằng, bạn thân của bạn, đề nghị cả đội đi đường vòng để qua đền, nghe nói ở đây có ngôi đền thiêng trên con dốc qua đầm nuôi cá trước khi về tàu rời đảo. Cả đội hào hứng và quyết định ghé thăm nơi đây. Nhưng không quyết định được nên ăn trước rồi đi, hay lên đến đền rồi ăn. Biểu quyết ngang nhau, lựa chọn của bạn sẽ quyết định:",
         "choices": [
-            {"id": "context_2A", "text": "Lên đền rồi ăn"},
+            {"id": "lv_temple_a", "text": "Lên đền rồi ăn"},
             {"id": "context_2B", "text": "Ăn trước"}
         ]
     },
@@ -50,7 +51,7 @@ const STORY = {
     "context_2A1": {
         "description": "Bạn tự đề xuất ăn mì cay ở quán trên đường đến đây. Bảo Dương phản đối với lý do ăn mì cay dễ bị nhiệt. Vi Trí không ý kiến về vấn đề đồ ăn. Thúy Hằng cũng muốn ăn mì cay. Đang tranh cãi thì người giữ đền đi đến nói: <br> \"Các con đừng đi đường vòng nữa, quay lại đường chính đi\". Nói xong, người giữ đền rời đi. <br> \"Ơ sao thế nhỉ?\" <br> \"Chắc đường đang được sửa hay sao đó hả?\" <br>\"Thế đi đường ngược về hay sao? Vậy chán lắm trời ơi\" <br>...<br>\"Thôi bà đó xàm đó, kệ mẹ bả đi\" <br> Cả đám vẫn quyết định đi thăm trại cá",
         "choices": [
-            {"id": "context_3", "text": "Dọn dẹp xong, bắt đầu đi ăn thôi"}
+            {"id": "lv_slope", "text": "Dọn dẹp xong, bắt đầu đi ăn thôi"}
         ]
     },
     
@@ -58,7 +59,7 @@ const STORY = {
     "context_2A2": {
         "description": "Bạn vừa tiến đến người giữ đền vừa hỏi: \"Cô ở đây ạ? Kiến trúc đền mình lạ quá cô hen, đền mình thờ ai vậy ạ?\" Người giữ đền im lặng một lát rồi trả lời: \"Không phải thờ đâu con ơi, là đang trấn giữ...\" Từ xa vang lại tiếng của Thúy Hằng: \"ei ei, xíu nữa đi ăn mì cay nhá\" Bạn đáp lại Thúy Hằng rồi quay lại tiếp tục cuộc trò chuyện với người giữ đền: \"dạ? Thờ ai ạ?\" Người giữ đền lắc đầu, hỏi lại: \"là tiệm mì trên đường đến đây sao? Ăn xong đi đường đó về luôn đi, đừng đi đường vòng nữa nhen con\" Nói rồi người giữ đền rời đi. Bạn kể lại với đám bạn về cuộc trò chuyện.\"Ơ sao thế nhỉ?\" <br> \"Chắc đường đang được sửa hay sao đó hả?\" <br>\"Thế đi đường ngược về hay sao? Vậy chán lắm trời ơi\" <br>...<br>\"Thôi bà đó xàm đó, kệ mẹ bả đi\" <br> Cả đám vẫn quyết định đi thăm trại cá",
         "choices": [
-            {"id": "context_3", "text": "Dọn dẹp xong, bắt đầu đi ăn thôi"}
+            {"id": "lv_slope", "text": "Dọn dẹp xong, bắt đầu đi ăn thôi"}
         ]
     },
     
@@ -66,7 +67,7 @@ const STORY = {
     "context_2B1": {
         "description": "Mọi người vừa ăn vừa trò chuyện. Sau khi ăn xong mọi người bắt đầu lên đền",
         "choices": [
-            {"id": "context_2B_12", "text": "Tiếp tục cuộc hành trình"}
+            {"id": "lv_temple_b", "text": "Tiếp tục cuộc hành trình"}
         ]
     },
     
@@ -74,14 +75,14 @@ const STORY = {
     "context_2B2": {
         "description": "Khi chủ quán nghe bạn gọi món cá, chủ quán mỉm cười: \"Là dân ở đây dắt bạn về nhỉ?\" <br> Khi mỳ đem ra, chỉ có đầu cá, không có phần thân và các phần thịt khác. <br>Sau khi ăn xong mọi người bắt đầu lên đền.",
         "choices": [
-            {"id": "context_2B_12", "text": "Tiếp tục cuộc hành trình"}
+            {"id": "lv_temple_b", "text": "Tiếp tục cuộc hành trình"}
         ]
     },
 
    "context_2B_12": {
         "description": "Mọi người vừa đi vừa trò chuyện. Chẳng mấy chốc đã đến cổng đền, mọi người vào cổng. Đây là một ngôi đền to, nhưng chạm khắc, hoa văn kì lạ, thậm chí có hình đầu lâu, không khí có vẻ tĩnh lặng thay vì thanh tịnh, người ở đây cũng rất ít. Cả đội đi viếng đền, tuy nhiên ở đây không có hương, cũng không có tượng thờ hay ghi chú để biết nơi đây thờ ai, chỉ có những cột cờ, cột đá, đá tảng kì lạ, có 1 thùng công đức. Thúy Hằng đại diện bỏ tiền vào thùng công đức, mọi người còn lại dọn dẹp sơ bộ và nhìn ngắm kiến trúc kì lạ này. Viếng đền xong, cả đám đi thăm trại cá",
         "choices": [
-            {"id": "context_3", "text": "Tiếp tục cuộc hành trình"}
+            {"id": "lv_slope", "text": "Tiếp tục cuộc hành trình"}
         ]
     },
     
@@ -89,8 +90,8 @@ const STORY = {
     "context_3": {
         "description": "Cả đám lần lượt thả dốc 2 người 1 xe xuống đường ruộng quanh ao cá. Bảo Dương chở bạn, Vi Trí chở Thúy Hằng.<br>Đó là một con dốc dài, dốc và gồ ghề. Dọc 2 bên đường là các ao cá to. Nước ao trong lành sạch sẽ, mùi cá thoang thoảng, không khí mát lạnh làm bạn rất thích. Mọi người vui vẻ trò chuyện reo hò.<br>Càng đi các ao cá càng ít cá hơn, nhưng những con cá càng to và khoẻ hơn, thỉnh thoảng còn có vài con nhảy ngang mặt ao.<br>Lại đến 1 con dốc khác. Tuy nhiên nó để bảng: \"Không phận sự cấm vào\", đó là 1 chiếc bảng viết tay thủ công, dính bùn và đã cũ kĩ, nhưng không hề có hàng rào hay đồ chặn hay bất cứ gì khác tương tự. Thúy Hằng mở google map ra kiểm tra lần nữa, map hiển thị chỉ cần đi thêm 1.3km là ra đường chính, nơi xe trung chuyển sẽ đến đón. Nhưng nếu quay lại sẽ phải mất 3h, chắc chắn sẽ không kịp xe, và trễ tàu.<br>\"Chắc thằng khùng nào khi trước rào lên giữ đất thôi\" Bảo Dương lên tiếng, không còn lựa chọn, cả đám tiếp tục đi.<br>Khi lên con dốc và thả dốc xuống, khung cảnh khiến bạn và tất cả mọi người ngạc nhiên, các hồ cá... À không, giờ như các bể bơi lớn bé nằm cạnh nhau, nước trong nhưng sâu thẳm, không thấy đáy. Đột nhiên, bạn để ý có ai đó hình như đang bơi lội trong 1 hồ, tuy nhiên có điểm gì đó không đúng lắm...<br>Rầm rầm! Một tiếng động lớn vang lên phía trước, Vi Trí bị lệch bánh xe, mọi người dừng lại chạy đến đỡ Vi Trí lên, xe đã bị rơi xuống nước, cả bọn cùng nhau cố gắng kéo xe lên nhưng xe đã vào nước và không chạy được. Dù sao nhìn phía trước cũng chỉ còn một đoạn rất ngắn, có thể thấy được đường chính rồi, cả đám quyết định để xe lại ở đây và đi bộ. Dù sao quãng đường phía trước chỉ đủ để 2 người đi sát vào nhau 1 lượt, chạy xe là quá nguy hiểm. Tất cả xe sẽ được để phía dưới con dốc này và nhờ chủ xe đến lấy về.<br>Đang đi thì bỗng nhiên bạn thấy cảm giác có ai đó ôm bạn và Thúy Hằng, Bảo Dương, Vi Trí, rồi bất ngờ vật mạnh Thúy Hằng xuống dưới hồ. Bạn hoảng hốt nhìn theo. Đó là... một... Nhân ngư?... Đang vồ lấy Thúy Hằng phía bên bạn, máu me bê bết. Nhân ngư đó khuôn mặt ghê tởm, đuôi của nhân ngư đó đẹp, một vẻ đẹp vô cùng. Nhưng phần trên có mang tai, tóc dài và bết, răng nhọn hoắt và lởm chởm.<br>Bạn cùng Bảo Dương, Vi Trí cũng bị một nhân ngư khác vật xuống theo. Bạn mau chóng leo lên bờ, vừa lên tới bạn nghe tiếng mọi người ở dưới: \"Chạy đi, đừng quay lại\"<br>Bạn nhìn xuống hồ, cả người bạn của bạn đang giãy dụa, máu loang cả hồ. Lũ nhân ngư hết dùng móng vuốt lại dùng miệng cắn xé từ phần chân lên thân. <br> Bạn...",
         "choices": [
-            {"id": "context_3A", "text": "Lập tức lấy cây dao trong cặp, rồi cố kéo người gần bạn nhất lên"},
-            {"id": "context_3B", "text": "Bỏ chạy"}
+            {"id": "lv_rescue", "text": "Lập tức lấy cây dao trong cặp, rồi cố kéo người gần bạn nhất lên"},
+            {"id": "lv_run", "text": "Bỏ chạy"}
         ]
     },
     
@@ -123,7 +124,7 @@ const STORY = {
     "context_3B2": {
         "description": "Bạn nhanh chóng xốc lại tinh thần, dù có mệt bạn cũng sẽ thoát khỏi đây. <br> Đám bạn đã hi sinh mạng sống để cứu bạn. Bạn không thể mạo hiểm. <br> Họ-những người dưới hồ bơi lúc này đây vẫn là những \"sinh vật\" trong hồ, ở cái nơi quỷ quái này. ",
         "choices": [
-            {"id": "context_4", "text": "Bạn quyết định chạy lướt qua tất cả bằng chút sức lực cuối cùng của mình"}
+            {"id": "lv_last", "text": "Bạn quyết định chạy lướt qua tất cả bằng chút sức lực cuối cùng của mình"}
         ]
     },
     
@@ -141,7 +142,7 @@ const STORY = {
         "description": "Bạn dừng lại. Cơ thể bạn tê dại, mắt bạn dần nhoè, tưởng như ngất đi, may mắn thay, bạn đã kịp hít thở. <br> Mọi thứ dần rõ ràng trở lại.<br> Với hi vọng và niềm tin con búp bê này sẽ không giết bạn, bạn hỏi con búp bê ấy về tình trạng hiện tại, về cách cứu những người bạn đang bị tấn công.<br> Búp bê trả lời:<br> \"Khó à nhen, tụi đó mi không cứu được nữa đâu, lo cho thân mi đi, đừng để ai bắt được đấy.<br> Ông ta mà biết thì mi sẽ trở thành một trong số ở đây thôi. Nhưng mà có khi như vậy cũng không quá tệ đâu.<br> Rồi một ngày nào đó ngươi cũng sẽ có thể trà trộn và sống như con người lần nữa thôi.<br> Rồi mi sẽ quên đi chính mình và tái sinh lần nữa.<br> Chà... Đôi mắt ngươi... Có lẽ ngươi còn có thể đứng trên cao như vương như đế, dùng người cá khác dưỡng thọ cho ngươi...<br> Ngươi có thể có cuộc đời bất tử như ông ta... Tùy ngươi thôi. Ta không có hứng thú lắm...\" <br> Búp bê liên tục kể chuyện về từng nhân ngư mà nó ấn tượng với bạn, trong khi bạn dần rời đi.<br> Đến bậc thang rời đi, bạn quay lại cảm ơn nó:<br> \"Tuy không biết tại sao dù bạn không phải là người, nhưng tôi nghĩ bạn là một người tốt. Cảm ơn nhé\"<br> Rồi bạn nhảy xuống. Cố gắng đến chỗ lên xe, và lên tàu rời đảo.<br> Trước khi lên xe ở trước bến tàu nơi đất liền, có một cô gái, dường như không nói được, níu lấy tay bạn không buông.<br> Bạn trở nên tức giận, nhưng cô gái đó vẫn nhìn bạn bằng ánh mắt cầu xin, sợ hãi.<br> Từ xa, một cô gái với vẻ ngoài giận dữ đang hướng bạn mà đi tới trong sự giận dữ khó chịu. Bạn nhận ra mặt cô ta có lớp vảy ở vành tai (nơi thoạt nhìn chỉ nghĩ là cosplay hay style make up).",
         "choices": [
             {"id": "ending_illusion", "text": "Bạn la toáng lên rồi hất tay cô gái đang cầu xin bạn rồi chạy đi"},
-            {"id": "ending_true", "text": "Bạn thuyết phục cùng kéo cô gái đang cầu xin bạn rời đi"}
+            {"id": "lv_gate", "text": "Bạn thuyết phục cùng kéo cô gái đang cầu xin bạn rời đi"}
         ]
     },
     

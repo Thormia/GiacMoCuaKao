@@ -1,8 +1,8 @@
 # Giấc mơ của pé I
 
-Game cốt truyện kinh dị, chọn lựa nhánh, dựa trên một giấc mơ. Bạn cùng hội bạn ra đảo, ghé một ngôi đền lạ và đi đường tắt qua trại cá. Trong những hồ nước sâu không thấy đáy, có thứ gì đó đang bơi.
+Game phiêu lưu hành động màn ngang 2D, kinh dị, có cốt truyện rẽ nhánh, dựa trên một giấc mơ. Bạn cùng hội bạn ra đảo Mộng Châu, ghé một ngôi đền lạ rồi đi đường tắt qua trại cá. Trong những hồ nước sâu không thấy đáy, có thứ gì đó đang bơi.
 
-Bản gốc từng đăng tại `hehe00052.github.io/dream1` (tài khoản GitHub sinh viên, nay đã bị thu hồi). Commit đầu tiên của repo này là bản gốc lấy về nguyên vẹn.
+Bản gốc là game đọc truyện chọn lựa, từng đăng tại `hehe00052.github.io/dream1` (tài khoản GitHub sinh viên, nay đã bị thu hồi). Commit đầu tiên của repo là bản gốc lấy về nguyên vẹn.
 
 ## Chạy game
 
@@ -10,56 +10,76 @@ Mở `index.html` bằng trình duyệt (Chrome, Edge, Firefox). Không cần c�
 
 ## Điều khiển
 
-| Thao tác | Tác dụng |
+| Phím | Tác dụng |
 | --- | --- |
-| Bấm nút lựa chọn, hoặc phím `1` `2` | Chọn |
-| Bấm vào đoạn văn, hoặc `Space` / `Enter` | Hiện hết đoạn văn ngay |
-| `M` hoặc nút loa góc phải | Bật / tắt âm thanh |
+| ← → hoặc A D | Đi |
+| Space, W hoặc ↑ | Nhảy (giữ lâu nhảy cao hơn) |
+| E | Nói chuyện, xem xét, nhặt mảnh ký ức; giữ để kéo bạn lên bờ |
+| J hoặc X | Đâm bằng dao (từ chương 4) |
+| Shift hoặc K | Chạy nhanh, nhảy xa hơn (tốn thể lực) |
+| Esc | Tạm dừng |
+| M | Bật / tắt âm thanh |
+| 1, 2 | Chọn trong cảnh truyện |
+| Space / Enter / bấm chuột | Qua thoại, hiện hết đoạn văn |
 
-## Nội dung
+Trên điện thoại có nút cảm ứng.
 
-- 23 cảnh, 5 kết cục: Open Ending, Bad Ending: Sói đội lốt cừu, The One Mermaid, Bad Ending: Hoang tưởng, TRUE ENDING.
-- Sổ kết cục ở màn hình chính: xem kết cục đã mở và đọc lại.
-- Tự lưu cảnh đang đọc; thoát ra rồi vào lại có nút "Tiếp tục giấc mơ".
-- Sau khi đạt TRUE ENDING, nút chơi lại đổi từ "Sống lại lần nữa" thành "Mơ lại lần nữa" (giữ nguyên ý của bản gốc, nay được nhớ cả khi tắt trình duyệt).
-- Nền nước động vẽ bằng canvas, đổi màu theo không khí từng cảnh; âm thanh nước, tiếng trầm, nhịp tim, tiếng hù tạo bằng Web Audio. Không dùng file ảnh hay nhạc ngoài.
+## Cấu trúc trò chơi
 
-## Những gì đã thay đổi so với bản gốc
+Các cảnh truyện và 5 kết cục của bản gốc giữ nguyên. Các màn chơi chen vào giữa các cảnh:
 
-Nội dung truyện giữ nguyên. Các thay đổi:
+| Màn | Đến từ lựa chọn | Sau màn là | Lối chơi |
+| --- | --- | --- | --- |
+| Giấc mơ | Ngủ thêm 30p | Tỉnh dậy (1A) | Đi trong hành lang nước tối, gặp nhân ngư |
+| 1 · Mộng Châu | Thức dậy / đi theo | Đến đảo (2) | Dạo bến đảo, nói chuyện, được tặng máy ảnh |
+| 2 · Ngôi đền | Lên đền rồi ăn / sau khi ăn mì | 2A / 2B | Khám phá đền, người giữ đền |
+| 3 · Con dốc | Bắt đầu đi | Nhân ngư tấn công (3) | Xe tự chạy xuống dốc, nhảy né đá và ổ gà |
+| Bờ hồ | Rút dao cứu bạn | Open Ending | Đâm nhân ngư đang bám, giữ E kéo ba người bạn lên |
+| 4 · Những cái hồ | Bỏ chạy | Gặp "mỹ nam mỹ nữ" (3B) | Nhảy qua dãy hồ, nhân ngư lao lên vồ |
+| 5 · Hồ cuối | Chạy lướt qua | Con búp bê (4) | Kiệt sức; đứng yên gần hồ là bị vồ |
+| 6 · Bến tàu | Kéo cô gái rời đi | TRUE ENDING | Kéo cô gái ra cổng, người có vảy đuổi theo |
 
-- **Tiêu đề kết cục**: bản gốc đặt tiêu đề ở cảnh ngay trước kết cục, còn khi tới kết cục thì tiêu đề trống. Nay tiêu đề hiện ở khung kết cục. "Opening Ending" đổi thành "Open Ending".
-- **Ảnh nền**: bản gốc lấy ảnh trực tiếp từ Adobe Stock (ảnh xem thử, có thể có watermark và không được phép dùng lại). Đã thay bằng nền vẽ bằng code.
-- **Sửa chính tả**: "nhọn hoắc" → "nhọn hoắt"; "lên chùa", "ngôi chùa" → "đền" cho khớp với phần còn lại; "thờ ai (có) nhưng cột cờ" → "thờ ai, chỉ có những cột cờ"; "bắt ngờ" → "bất ngờ"; "Rầm rầm Một" → "Rầm rầm! Một"; "Các hồ ở giữa đổ đi" → "Từ các hồ ở giữa trở đi"; "sốc lại tin thần" → "xốc lại tinh thần"; "cười sởi lởi" → "cười xởi lởi". Muốn hoàn tác chỗ nào thì sửa trong `js/story.js`.
-- Đoạn văn hiện dần từng đoạn, lời thoại in nghiêng; giao diện dùng được trên điện thoại.
+Mới so với bản gốc:
 
-## Cấu trúc
+- **Máy ảnh cũ**: ông lão ở bến đảo tặng. Nó nháy đỏ hai cái khi có thứ đội lốt người ở gần (nối với chi tiết máy ảnh trong TRUE ENDING).
+- **7 mảnh ký ức** giấu trong các màn (biểu tượng tờ giấy phát sáng, bấm E): bảng tin tìm người, bưu thiếp, bia đá, hình chạm, sổ tay người nuôi cá, thẻ du khách, tấm ảnh. Xem lại trong Sổ kết cục.
+- Người giữ đền nói khác nhau tùy bạn đã ăn mì cá hay chưa.
+- Chết thì chơi lại từ điểm hồi sinh gần nhất, không mất tiến trình truyện.
+
+Toàn bộ hình vẽ pixel bằng code, nhạc và tiếng động tạo bằng Web Audio. Không dùng file ảnh hay nhạc ngoài.
+
+Lời thoại trong các màn chơi và 7 mảnh ký ức là phần viết thêm; phần truyện gốc nằm nguyên trong `js/story.js`.
+
+## Những gì đã sửa trong truyện gốc
+
+- **Tiêu đề kết cục** chuyển sang hiện ở khung kết cục (bản gốc đặt ở cảnh ngay trước nên lúc tới kết cục thì trống). "Opening Ending" đổi thành "Open Ending".
+- **Ảnh nền** bản gốc lấy thẳng từ Adobe Stock (ảnh xem thử, không được phép dùng lại), đã thay bằng hình vẽ bằng code.
+- **Chính tả**: "nhọn hoắc" → "nhọn hoắt"; "lên chùa", "ngôi chùa" → "đền"; "thờ ai (có) nhưng cột cờ" → "thờ ai, chỉ có những cột cờ"; "bắt ngờ" → "bất ngờ"; "Rầm rầm Một" → "Rầm rầm! Một"; "Các hồ ở giữa đổ đi" → "Từ các hồ ở giữa trở đi"; "sốc lại tin thần" → "xốc lại tinh thần"; "cười sởi lởi" → "cười xởi lởi".
+
+## Cấu trúc mã
 
 | File | Nội dung |
 | --- | --- |
-| `index.html` | Khung trang |
+| `index.html` | Khung trang, menu, hộp thoại, nút cảm ứng |
 | `style.css` | Giao diện |
-| `js/story.js` | Toàn bộ cốt truyện (`STORY`): cảnh, lựa chọn, kết cục |
-| `js/game.js` | Hiển thị cảnh, lưu game, sổ kết cục, không khí từng cảnh (`SCENE_MOOD`) |
-| `js/fx.js` | Nền canvas và âm thanh |
+| `js/story.js` | Cảnh truyện và kết cục (`STORY`) |
+| `js/levels.js` | Các màn chơi (`LEVELS`) và mảnh ký ức (`NOTES`) |
+| `js/sprites.js` | Hình pixel: người, nhân ngư, đồ vật |
+| `js/audio.js` | Nhạc nền theo màn và hiệu ứng âm thanh |
+| `js/engine.js` | Vật lý, kẻ địch, vẽ cảnh, HUD |
+| `js/main.js` | Điều phối menu, cảnh truyện, màn chơi, lưu game |
 
-### Thêm cảnh mới
+### Sửa màn chơi
 
-Trong `js/story.js`, thêm một mục:
+Bản đồ mỗi màn là một chuỗi trong `js/levels.js`, mỗi ký tự là một cột rộng 16px:
 
-```js
-"context_5": {
-    "description": "Đoạn 1<br>Đoạn 2",
-    "choices": [
-        {"id": "context_5A", "text": "Lựa chọn A"},
-        {"id": "ending_moi", "text": "Lựa chọn B"}
-    ]
-},
-"ending_moi": {
-    "title": "Bad Ending: Tên kết cục",
-    "description": "...",
-    "is_ending": true
-}
-```
+| Ký tự | Nghĩa |
+| --- | --- |
+| `=` `-` `^` `#` | Mặt đất, cao dần từng bậc 16px |
+| `~` | Hồ nước sâu (rơi xuống mất 1 tim). Không nên rộng quá 3 ô, 4 ô thì phải chạy nhanh mới qua |
+| `_` | Nước nông, đi được |
+| `D` | Cầu tàu gỗ |
+| `B` | Thùng hoặc đá chắn đường |
+| `R` | Đá nhọn trên đường xe |
 
-`<br>` tách đoạn. Kết cục mới cần thêm id vào `ENDING_ORDER` trong `js/game.js` để hiện trong sổ kết cục, và nên thêm không khí cho cảnh mới vào `SCENE_MOOD` (`calm`, `uneasy`, `horror`, `ending`, `dawn`).
+Vật thể (`ents`) đặt theo số cột: `trigger` (đi tới là hiện thoại), `npc`, `note`, `deco`, `checkpoint`, `exit` (đi tới là xong màn, sang cảnh ghi ở `next`). Trong `story.js`, lựa chọn có id bắt đầu bằng `lv_` sẽ dẫn vào màn chơi.
