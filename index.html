@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giấc mơ của pé I</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1 id="context-title">Giấc mơ của pé I</h1>
+        <div id="start-screen">
+            <p style="word-wrap: break-word; overflow-wrap: break-word;">Chào cả nhà iu cụa eim ạ. Đây là bản đầu tiên em thử làm game cốt truyện dựa trên những giấc mơ của mình. Mọi người có thể hỗ trợ tinh thần em bằng cách follow page <a href="https://www.facebook.com/profile.php?id=100088420134717" target="_blank">https://www.facebook.com/profile.php?id=100088420134717</a> ạ :3 </p>
+            <p>Game có 5 cốt truyện. Chúc cả nhà vui vẻ ❤️‍🔥 </p>
+            <button id="start-button" class="btn">Bắt Đầu Phiêu Lưu</button>
+        </div>
+        
+        <div id="game-screen" style="display: none;">
+            <p id="context-description" class="context-description"></p>
+            <div id="choices" class="choices"></div>
+            <div id="ending" class="ending" style="display: none;">
+                <button id="restart-button" class="restart-btn">Sống lại lần nữa</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
