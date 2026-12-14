@@ -7,22 +7,48 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <button id="sound-button" class="icon-btn" type="button">🔊</button>
+
     <div class="game-container">
         <h1 id="context-title">Giấc mơ của pé I</h1>
-        <div id="start-screen">
-            <p style="word-wrap: break-word; overflow-wrap: break-word;">Chào cả nhà iu cụa eim ạ. Đây là bản đầu tiên em thử làm game cốt truyện dựa trên những giấc mơ của mình. Mọi người có thể hỗ trợ tinh thần em bằng cách follow page <a href="https://www.facebook.com/profile.php?id=100088420134717" target="_blank">https://www.facebook.com/profile.php?id=100088420134717</a> ạ :3 </p>
-            <p>Game có 5 cốt truyện. Chúc cả nhà vui vẻ ❤️‍🔥 </p>
-            <button id="start-button" class="btn">Bắt Đầu Phiêu Lưu</button>
-        </div>
-        
-        <div id="game-screen" style="display: none;">
-            <p id="context-description" class="context-description"></p>
-            <div id="choices" class="choices"></div>
-            <div id="ending" class="ending" style="display: none;">
-                <button id="restart-button" class="restart-btn">Sống lại lần nữa</button>
+
+        <div id="start-screen" hidden>
+            <p class="intro">Chào cả nhà iu cụa eim ạ. Đây là bản đầu tiên em thử làm game cốt truyện dựa trên những giấc mơ của mình. Mọi người có thể hỗ trợ tinh thần em bằng cách follow page <a href="https://www.facebook.com/profile.php?id=100088420134717" target="_blank" rel="noopener">https://www.facebook.com/profile.php?id=100088420134717</a> ạ :3</p>
+            <p>Game có 5 cốt truyện. Chúc cả nhà vui vẻ ❤️‍🔥</p>
+            <p id="all-done" class="all-done" hidden>Bạn đã mơ trọn vẹn giấc mơ này.</p>
+            <div class="menu">
+                <button id="continue-button" class="btn" hidden>Tiếp tục giấc mơ</button>
+                <button id="start-button" class="btn">Bắt Đầu Phiêu Lưu</button>
+                <button id="gallery-button" class="btn btn-ghost">Sổ kết cục (0/5)</button>
             </div>
+            <p class="hint">Phím 1, 2 để chọn · Space để hiện hết đoạn văn · M bật/tắt âm thanh<br>Nên đeo tai nghe. Game có cảnh máu me và âm thanh hù dọa.</p>
+        </div>
+
+        <div id="game-screen" hidden>
+            <div id="scene" class="context-description"></div>
+            <p id="skip-hint" class="skip-hint" hidden>Bấm vào đoạn văn hoặc nhấn Space để đọc nhanh</p>
+            <div id="choices" class="choices" hidden></div>
+            <div id="ending" class="ending" hidden>
+                <p id="ending-new" class="ending-new" hidden>Kết cục mới</p>
+                <h2 id="ending-title"></h2>
+                <p id="ending-count" class="ending-count"></p>
+                <button id="restart-button" class="restart-btn">Sống lại lần nữa</button>
+                <button id="ending-gallery" class="btn btn-ghost">Sổ kết cục</button>
+            </div>
+            <button id="menu-button" class="link-btn" type="button">← Màn hình chính</button>
+        </div>
+
+        <div id="gallery-screen" hidden>
+            <h2 class="gallery-head">Sổ kết cục</h2>
+            <ol id="gallery-list" class="gallery-list"></ol>
+            <p id="gallery-note" class="hint"></p>
+            <button id="gallery-back" class="btn btn-ghost">Quay lại</button>
         </div>
     </div>
-    <script src="game.js"></script>
+
+    <script src="js/story.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/game.js"></script>
 </body>
 </html>
